@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="360.0" y="24" text-anchor="middle" font-size="18">rt_komwu_global_eo RT bonus norm vs raw gradient norm</text>
+<line x1="50" y1="370" x2="670" y2="370" stroke="black"/>
+<line x1="50" y1="50" x2="50" y2="370" stroke="black"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="536.6,370.0 527.9,358.7 614.1,328.8 644.8,263.0 665.5,169.6 669.9,118.5 670.0,63.4 670.0,50.0 670.0,50.0 670.0,50.0 670.0,50.0"/>
+</svg>

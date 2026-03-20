@@ -1,0 +1,149 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Length 2471 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 738 Tm
+/F1 14 Tf
+(Final comparative report) Tj
+/F1 11 Tf
+0 -14 Td
+() Tj
+0 -14 Td
+(# Final comparative report) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This report collects the winner-selected long-run comparisons into one easy-to-find bundle.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Ranking by mean exploitability AUC) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. **predictive_rm_plus** ? mean final exploitability 0.000000, mean AUC 0.000000.) Tj
+0 -14 Td
+(2. **rt_komwu_global_eo** ? mean final exploitability 0.000000, mean AUC 0.914807.) Tj
+0 -14 Td
+(3. **rt_komwu_reach_scaled_local_eo** ? mean final exploitability 0.000000, mean AUC 0.999303.) Tj
+0 -14 Td
+(4. **rt_komwu_depth_cyclic_local_eo** ? mean final exploitability 0.000000, mean AUC 1.006048.) Tj
+0 -14 Td
+(5. **rt_komwu_depth_scaled_local_eo** ? mean final exploitability 0.000000, mean AUC 1.016742.) Tj
+0 -14 Td
+(6. **rt_komwu_anchor_reset_local_eo** ? mean final exploitability 0.000000, mean AUC 1.077446.) Tj
+0 -14 Td
+(7. **rt_komwu_predictive_gated_local_eo** ? mean final exploitability 0.000000, mean AUC 1.077475.) Tj
+0 -14 Td
+(8. **rt_komwu** ? mean final exploitability 0.000000, mean AUC 1.199732.) Tj
+0 -14 Td
+(9. **komwu_global_eo** ? mean final exploitability 0.011815, mean AUC 2.156240.) Tj
+0 -14 Td
+(10. **komwu** ? mean final exploitability 0.012249, mean AUC 2.321937.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Overview plots) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Open the files in `overview/` for the easiest side-by-side comparison:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `overview/comparison_exploitability_log.svg`) Tj
+0 -14 Td
+(- `overview/comparison_exploitability_linear.svg`) Tj
+0 -14 Td
+(- `overview/comparison_tau.svg`) Tj
+0 -14 Td
+(- `overview/comparison_bonus_ratio.svg`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Embedded plots) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Exploitability \(log scale\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(![Comparative exploitability log]\(overview/comparison_exploitability_log.svg\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Exploitability \(linear scale\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(![Comparative exploitability linear]\(overview/comparison_exploitability_linear.svg\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Tau schedules) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(![Comparative tau]\(overview/comparison_tau.svg\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### RT bonus ratio) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(![Comparative bonus ratio]\(overview/comparison_bonus_ratio.svg\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Per-family folders) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 200 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 738 Tm
+/F1 14 Tf
+(Detailed per-game outputs remain available in each family subdirectory, but the overview plots above are intended to be the main entry point.) Tj
+/F1 11 Tf
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000142 00000 n 
+0000002665 00000 n 
+0000002791 00000 n 
+0000003042 00000 n 
+0000003168 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+3217
+%%EOF
