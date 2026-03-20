@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="360.0" y="24" text-anchor="middle" font-size="18">komwu_global_eo tau schedule</text>
+<line x1="50" y1="370" x2="670" y2="370" stroke="black"/>
+<line x1="50" y1="50" x2="50" y2="370" stroke="black"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="65.5,370.0 112.0,370.0 174.0,370.0 236.0,370.0 298.0,370.0 360.0,370.0 422.0,370.0 484.0,370.0 546.0,370.0 608.0,370.0 670.0,370.0"/>
+</svg>
