@@ -1,0 +1,140 @@
+{
+  "config": {
+    "family": "predictive_rm_plus",
+    "eta": 0.0,
+    "lambda0": 0.0,
+    "tau": 0.0,
+    "tau_schedule": "constant",
+    "rt_refresh": 0,
+    "ref_mix": 1.0,
+    "depth_alpha": 1.0,
+    "reach_beta": 1.0,
+    "gate_threshold": 0.0,
+    "reset_on_refresh": false,
+    "cyclic_block": 1
+  },
+  "first_N_exploitability": 0.0,
+  "final_exploitability": 0.0,
+  "exploitability_auc": 0.0,
+  "mean_current_profile_exploitability": 0.0,
+  "history": {
+    "iteration": [
+      1,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "exploitability": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tau": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "raw_gradient_norm": [
+      1.138348924030384,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364,
+      1.2293976496890364
+    ],
+    "rt_bonus_norm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "optimism_residual_norm": [
+      1.138348924030384,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bonus_to_raw_ratio": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_lambda": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "per_depth": {
+    "0": {
+      "mean_raw_gradient_norm": 0.8818415522286678,
+      "mean_rt_bonus_norm": 0.0
+    },
+    "1": {
+      "mean_raw_gradient_norm": 0.4565122358543725,
+      "mean_rt_bonus_norm": 0.0
+    },
+    "3": {
+      "mean_raw_gradient_norm": 0.4433085970345273,
+      "mean_rt_bonus_norm": 0.0
+    }
+  }
+}
