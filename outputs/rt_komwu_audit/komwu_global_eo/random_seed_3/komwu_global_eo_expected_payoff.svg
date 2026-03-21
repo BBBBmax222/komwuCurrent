@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="490.0" y="30" text-anchor="middle" font-size="22" font-weight="bold">komwu_global_eo expected payoff on random_seed_3</text>
+<line x1="80" y1="490" x2="740" y2="490" stroke="black"/>
+<line x1="80" y1="60" x2="80" y2="490" stroke="black"/>
+<text x="410.0" y="540" text-anchor="middle" font-size="14">Iteration</text>
+<text x="25" y="275.0" text-anchor="middle" font-size="14" transform="rotate(-90 25 275.0)">Expected payoff for player 0</text>
+<line x1="80.0" y1="490" x2="80.0" y2="496" stroke="black"/>
+<text x="80.0" y="512" text-anchor="middle" font-size="12">1</text>
+<line x1="212.0" y1="490" x2="212.0" y2="496" stroke="black"/>
+<text x="212.0" y="512" text-anchor="middle" font-size="12">9</text>
+<line x1="344.0" y1="490" x2="344.0" y2="496" stroke="black"/>
+<text x="344.0" y="512" text-anchor="middle" font-size="12">17</text>
+<line x1="476.0" y1="490" x2="476.0" y2="496" stroke="black"/>
+<text x="476.0" y="512" text-anchor="middle" font-size="12">24</text>
+<line x1="608.0" y1="490" x2="608.0" y2="496" stroke="black"/>
+<text x="608.0" y="512" text-anchor="middle" font-size="12">32</text>
+<line x1="740.0" y1="490" x2="740.0" y2="496" stroke="black"/>
+<text x="740.0" y="512" text-anchor="middle" font-size="12">40</text>
+<line x1="74" y1="490.0" x2="80" y2="490.0" stroke="black"/>
+<text x="70" y="494.0" text-anchor="end" font-size="12">-0.502</text>
+<line x1="80" y1="490.0" x2="740" y2="490.0" stroke="#e5e5e5"/>
+<line x1="74" y1="404.0" x2="80" y2="404.0" stroke="black"/>
+<text x="70" y="408.0" text-anchor="end" font-size="12">-0.434</text>
+<line x1="80" y1="404.0" x2="740" y2="404.0" stroke="#e5e5e5"/>
+<line x1="74" y1="318.0" x2="80" y2="318.0" stroke="black"/>
+<text x="70" y="322.0" text-anchor="end" font-size="12">-0.367</text>
+<line x1="80" y1="318.0" x2="740" y2="318.0" stroke="#e5e5e5"/>
+<line x1="74" y1="232.0" x2="80" y2="232.0" stroke="black"/>
+<text x="70" y="236.0" text-anchor="end" font-size="12">-0.299</text>
+<line x1="80" y1="232.0" x2="740" y2="232.0" stroke="#e5e5e5"/>
+<line x1="74" y1="146.0" x2="80" y2="146.0" stroke="black"/>
+<text x="70" y="150.0" text-anchor="end" font-size="12">-0.231</text>
+<line x1="80" y1="146.0" x2="740" y2="146.0" stroke="#e5e5e5"/>
+<line x1="74" y1="60.0" x2="80" y2="60.0" stroke="black"/>
+<text x="70" y="64.0" text-anchor="end" font-size="12">-0.164</text>
+<line x1="80" y1="60.0" x2="740" y2="60.0" stroke="#e5e5e5"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.5" points="80.0,60.0 130.8,176.6 198.5,309.7 266.2,393.5 333.8,441.9 401.5,468.1 469.2,481.1 536.9,487.1 604.6,489.4 672.3,490.0 740.0,489.9"/>
+<circle cx="80.0" cy="60.0" r="2.8" fill="#1f77b4"/>
+<circle cx="130.8" cy="176.6" r="2.8" fill="#1f77b4"/>
+<circle cx="198.5" cy="309.7" r="2.8" fill="#1f77b4"/>
+<circle cx="266.2" cy="393.5" r="2.8" fill="#1f77b4"/>
+<circle cx="333.8" cy="441.9" r="2.8" fill="#1f77b4"/>
+<circle cx="401.5" cy="468.1" r="2.8" fill="#1f77b4"/>
+<circle cx="469.2" cy="481.1" r="2.8" fill="#1f77b4"/>
+<circle cx="536.9" cy="487.1" r="2.8" fill="#1f77b4"/>
+<circle cx="604.6" cy="489.4" r="2.8" fill="#1f77b4"/>
+<circle cx="672.3" cy="490.0" r="2.8" fill="#1f77b4"/>
+<circle cx="740.0" cy="489.9" r="2.8" fill="#1f77b4"/>
+<line x1="758" y1="84" x2="780" y2="84" stroke="#1f77b4" stroke-width="3"/>
+<text x="788" y="88" font-size="12">komwu_global_eo</text>
+</svg>
