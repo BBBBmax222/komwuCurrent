@@ -4,21 +4,24 @@
 <h1>Final comparative report</h1>
 <p>This page is the easiest place to compare algorithm performance.</p>
 <h2>Ranking by mean exploitability AUC</h2><ol>
-<li><b>predictive_rm_plus</b> — mean final exploitability 0.000000, mean AUC 0.000000.</li>
-<li><b>rt_komwu_global_eo</b> — mean final exploitability 0.000000, mean AUC 0.914807.</li>
-<li><b>rt_komwu_reach_scaled_local_eo</b> — mean final exploitability 0.000000, mean AUC 0.999303.</li>
-<li><b>rt_komwu_depth_cyclic_local_eo</b> — mean final exploitability 0.000000, mean AUC 1.006048.</li>
-<li><b>rt_komwu_depth_scaled_local_eo</b> — mean final exploitability 0.000000, mean AUC 1.016742.</li>
-<li><b>rt_komwu_anchor_reset_local_eo</b> — mean final exploitability 0.000000, mean AUC 1.077446.</li>
-<li><b>rt_komwu_predictive_gated_local_eo</b> — mean final exploitability 0.000000, mean AUC 1.077475.</li>
-<li><b>rt_komwu</b> — mean final exploitability 0.000000, mean AUC 1.199732.</li>
-<li><b>komwu_global_eo</b> — mean final exploitability 0.011815, mean AUC 2.156240.</li>
-<li><b>komwu</b> — mean final exploitability 0.012249, mean AUC 2.321937.</li>
+<li><b>predictive_rm_plus</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 0.000000, win rate 0.113.</li>
+<li><b>rt_komwu_global_eo</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 0.914807, win rate 0.113.</li>
+<li><b>rt_komwu_reach_scaled_local_eo</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 0.999303, win rate 0.113.</li>
+<li><b>rt_komwu_depth_cyclic_local_eo</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 1.006048, win rate 0.113.</li>
+<li><b>rt_komwu_depth_scaled_local_eo</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 1.016742, win rate 0.113.</li>
+<li><b>rt_komwu_anchor_reset_local_eo</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 1.077446, win rate 0.113.</li>
+<li><b>rt_komwu_predictive_gated_local_eo</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 1.077475, win rate 0.113.</li>
+<li><b>rt_komwu</b> — mean final exploitability 0.000000, median final exploitability 0.000000, mean AUC 1.199732, win rate 0.113.</li>
+<li><b>komwu_global_eo</b> — mean final exploitability 0.011815, median final exploitability 0.011815, mean AUC 2.156240, win rate 0.050.</li>
+<li><b>komwu</b> — mean final exploitability 0.012249, median final exploitability 0.012249, mean AUC 2.321937, win rate 0.050.</li>
 </ol>
 <h2>Overview plots</h2>
-<p><a href='overview/comparison_exploitability_log.svg'>Exploitability (log)</a> | <a href='overview/comparison_exploitability_linear.svg'>Exploitability (linear)</a> | <a href='overview/comparison_tau.svg'>Tau</a> | <a href='overview/comparison_bonus_ratio.svg'>Bonus ratio</a></p>
+<p><a href='overview/comparison_exploitability_log.svg'>Exploitability (log)</a> | <a href='overview/comparison_exploitability_linear.svg'>Exploitability (linear)</a> | <a href='overview/comparison_exploitability_median_log.svg'>Median exploitability (log)</a> | <a href='overview/comparison_exploitability_median_linear.svg'>Median exploitability (linear)</a> | <a href='overview/comparison_tau.svg'>Tau</a> | <a href='overview/comparison_bonus_ratio.svg'>Bonus ratio</a> | <a href='overview/comparison_win_rates.svg'>Win rates</a></p>
 <h3>Exploitability (log scale)</h3><img src='overview/comparison_exploitability_log.svg' alt='Comparative exploitability log'/>
 <h3>Exploitability (linear scale)</h3><img src='overview/comparison_exploitability_linear.svg' alt='Comparative exploitability linear'/>
+<h3>Median exploitability (log scale)</h3><img src='overview/comparison_exploitability_median_log.svg' alt='Median exploitability log'/>
+<h3>Median exploitability (linear scale)</h3><img src='overview/comparison_exploitability_median_linear.svg' alt='Median exploitability linear'/>
 <h3>Tau schedules</h3><img src='overview/comparison_tau.svg' alt='Comparative tau'/>
 <h3>RT bonus / raw gradient ratio</h3><img src='overview/comparison_bonus_ratio.svg' alt='Comparative bonus ratio'/>
+<h3>End-of-run win rates</h3><img src='overview/comparison_win_rates.svg' alt='Comparative win rates'/>
 </body></html>

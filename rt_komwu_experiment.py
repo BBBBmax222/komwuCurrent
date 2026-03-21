@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 from dataclasses import asdict, dataclass
 from itertools import product
 from pathlib import Path
@@ -362,9 +363,30 @@ def aggregate_family_history(family_results: List[dict]) -> dict:
     for key in keys:
         cols = [result["history"][key] for result in family_results]
         agg[key] = [mean([col[idx] for col in cols]) for idx in range(len(iterations))]
+        agg[f"median_{key}"] = [statistics.median([col[idx] for col in cols]) for idx in range(len(iterations))]
     agg["final_exploitability"] = mean([result["final_exploitability"] for result in family_results])
+    agg["median_final_exploitability"] = statistics.median([result["final_exploitability"] for result in family_results])
     agg["exploitability_auc"] = mean([result["exploitability_auc"] for result in family_results])
     return agg
+
+
+def compute_win_rates(overall: dict) -> Dict[str, float]:
+    families = list(overall["long_run"].keys())
+    if not families:
+        return {}
+    num_games = len(overall["long_run"][families[0]])
+    wins = {family: 0.0 for family in families}
+    for game_idx in range(num_games):
+        finals = {
+            family: overall["long_run"][family][game_idx]["final_exploitability"]
+            for family in families
+        }
+        best = min(finals.values())
+        winners = [family for family, value in finals.items() if abs(value - best) <= 1e-12]
+        share = 1.0 / len(winners)
+        for family in winners:
+            wins[family] += share
+    return {family: wins[family] / num_games for family in families}
 
 
 def write_final_report(output_dir: Path, overall: dict) -> None:
@@ -376,15 +398,20 @@ def write_final_report(output_dir: Path, overall: dict) -> None:
         if results
     }
     family_order = sorted(aggregated.keys(), key=lambda fam: aggregated[fam]["exploitability_auc"])
+    win_rates = compute_win_rates(overall)
 
     exploit_series = [(family, aggregated[family]["iteration"], aggregated[family]["exploitability"]) for family in family_order]
+    median_exploit_series = [(family, aggregated[family]["iteration"], aggregated[family]["median_exploitability"]) for family in family_order]
     tau_series = [(family, aggregated[family]["iteration"], aggregated[family]["tau"]) for family in family_order if any(v != 0.0 for v in aggregated[family]["tau"])]
     raw_bonus_series = [(family, aggregated[family]["iteration"], aggregated[family]["bonus_to_raw_ratio"]) for family in family_order]
 
     save_plot(overview_dir / "comparison_exploitability_log.svg", _multi_polyline_svg(exploit_series, logy=True, title="Comparative exploitability by algorithm", y_label="Exploitability (log scale)"))
     save_plot(overview_dir / "comparison_exploitability_linear.svg", _multi_polyline_svg(exploit_series, logy=False, title="Comparative exploitability by algorithm", y_label="Exploitability"))
+    save_plot(overview_dir / "comparison_exploitability_median_log.svg", _multi_polyline_svg(median_exploit_series, logy=True, title="Median exploitability by algorithm", y_label="Median exploitability (log scale)"))
+    save_plot(overview_dir / "comparison_exploitability_median_linear.svg", _multi_polyline_svg(median_exploit_series, logy=False, title="Median exploitability by algorithm", y_label="Median exploitability"))
     save_plot(overview_dir / "comparison_tau.svg", _multi_polyline_svg(tau_series or [("no_rt", [0.0, 1.0], [0.0, 0.0])], logy=False, title="Comparative tau schedules", y_label="tau_t"))
     save_plot(overview_dir / "comparison_bonus_ratio.svg", _multi_polyline_svg(raw_bonus_series, logy=False, title="RT bonus / raw gradient ratio", y_label="bonus_norm / raw_norm"))
+    save_plot(overview_dir / "comparison_win_rates.svg", _bar_svg(family_order, [win_rates.get(family, 0.0) for family in family_order], title="End-of-run win rates by algorithm"))
 
     summary_lines = [
         "# Final comparative report",
@@ -393,11 +420,13 @@ def write_final_report(output_dir: Path, overall: dict) -> None:
         "",
         "## Ranking by mean exploitability AUC",
         "",
+        "Win rates are computed from the final exploitability on each game, splitting ties equally among tied algorithms.",
+        "",
     ]
     for rank, family in enumerate(family_order, start=1):
         agg = aggregated[family]
         summary_lines.append(
-            f"{rank}. **{family}** — mean final exploitability {agg['final_exploitability']:.6f}, mean AUC {agg['exploitability_auc']:.6f}."
+            f"{rank}. **{family}** — mean final exploitability {agg['final_exploitability']:.6f}, median final exploitability {agg['median_final_exploitability']:.6f}, mean AUC {agg['exploitability_auc']:.6f}, win rate {win_rates.get(family, 0.0):.3f}."
         )
     summary_lines.extend([
         "",
@@ -407,8 +436,11 @@ def write_final_report(output_dir: Path, overall: dict) -> None:
         "",
         "- `overview/comparison_exploitability_log.svg`",
         "- `overview/comparison_exploitability_linear.svg`",
+        "- `overview/comparison_exploitability_median_log.svg`",
+        "- `overview/comparison_exploitability_median_linear.svg`",
         "- `overview/comparison_tau.svg`",
         "- `overview/comparison_bonus_ratio.svg`",
+        "- `overview/comparison_win_rates.svg`",
         "",
         "## Embedded plots",
         "",
@@ -420,6 +452,14 @@ def write_final_report(output_dir: Path, overall: dict) -> None:
         "",
         "![Comparative exploitability linear](overview/comparison_exploitability_linear.svg)",
         "",
+        "### Median exploitability (log scale)",
+        "",
+        "![Median exploitability log](overview/comparison_exploitability_median_log.svg)",
+        "",
+        "### Median exploitability (linear scale)",
+        "",
+        "![Median exploitability linear](overview/comparison_exploitability_median_linear.svg)",
+        "",
         "### Tau schedules",
         "",
         "![Comparative tau](overview/comparison_tau.svg)",
@@ -427,6 +467,10 @@ def write_final_report(output_dir: Path, overall: dict) -> None:
         "### RT bonus ratio",
         "",
         "![Comparative bonus ratio](overview/comparison_bonus_ratio.svg)",
+        "",
+        "### End-of-run win rates",
+        "",
+        "![Comparative win rates](overview/comparison_win_rates.svg)",
         "",
         "## Per-family folders",
         "",
@@ -448,15 +492,18 @@ def write_final_report(output_dir: Path, overall: dict) -> None:
     ]
     for family in family_order:
         agg = aggregated[family]
-        html_lines.append(f"<li><b>{family}</b> — mean final exploitability {agg['final_exploitability']:.6f}, mean AUC {agg['exploitability_auc']:.6f}.</li>")
+        html_lines.append(f"<li><b>{family}</b> — mean final exploitability {agg['final_exploitability']:.6f}, median final exploitability {agg['median_final_exploitability']:.6f}, mean AUC {agg['exploitability_auc']:.6f}, win rate {win_rates.get(family, 0.0):.3f}.</li>")
     html_lines.extend([
         "</ol>",
         "<h2>Overview plots</h2>",
-        "<p><a href='overview/comparison_exploitability_log.svg'>Exploitability (log)</a> | <a href='overview/comparison_exploitability_linear.svg'>Exploitability (linear)</a> | <a href='overview/comparison_tau.svg'>Tau</a> | <a href='overview/comparison_bonus_ratio.svg'>Bonus ratio</a></p>",
+        "<p><a href='overview/comparison_exploitability_log.svg'>Exploitability (log)</a> | <a href='overview/comparison_exploitability_linear.svg'>Exploitability (linear)</a> | <a href='overview/comparison_exploitability_median_log.svg'>Median exploitability (log)</a> | <a href='overview/comparison_exploitability_median_linear.svg'>Median exploitability (linear)</a> | <a href='overview/comparison_tau.svg'>Tau</a> | <a href='overview/comparison_bonus_ratio.svg'>Bonus ratio</a> | <a href='overview/comparison_win_rates.svg'>Win rates</a></p>",
         "<h3>Exploitability (log scale)</h3><img src='overview/comparison_exploitability_log.svg' alt='Comparative exploitability log'/>",
         "<h3>Exploitability (linear scale)</h3><img src='overview/comparison_exploitability_linear.svg' alt='Comparative exploitability linear'/>",
+        "<h3>Median exploitability (log scale)</h3><img src='overview/comparison_exploitability_median_log.svg' alt='Median exploitability log'/>",
+        "<h3>Median exploitability (linear scale)</h3><img src='overview/comparison_exploitability_median_linear.svg' alt='Median exploitability linear'/>",
         "<h3>Tau schedules</h3><img src='overview/comparison_tau.svg' alt='Comparative tau'/>",
         "<h3>RT bonus / raw gradient ratio</h3><img src='overview/comparison_bonus_ratio.svg' alt='Comparative bonus ratio'/>",
+        "<h3>End-of-run win rates</h3><img src='overview/comparison_win_rates.svg' alt='Comparative win rates'/>",
         "</body></html>",
     ])
     with open(output_dir / "final_report.html", "w", encoding="utf-8") as fh:
